@@ -1,6 +1,6 @@
 % GStreamer
 % Carlos Falgueras García
-% 10/11/23
+% 07/05/26
 
 ## ¿Qué es GStreamer?
 
@@ -30,44 +30,64 @@
 
 # ¿Cómo se usa?
 
+## Dependencias
+
+::::::::: {.columns}
+
+::: {.column}
+```sh
+# Ubuntu
+apt install -y \
+  gstreamer1.0-tools \
+  gstreamer1.0-plugins-base \
+  gstreamer1.0-plugins-good \
+  gstreamer1.0-plugins-bad \
+  gstreamer1.0-plugins-ugly \
+  python3-gst-1.0 \
+  \
+  gstreamer1.0-gtk3 \
+  gstreamer1.0-pipewire \
+  ;
+```
+:::
+
+::: {.column}
+```sh
+# Arch
+pacman -S \
+  gstreamer \
+  gst-plugins-base \
+  gst-plugins-good \
+  gst-plugins-bad \
+  gst-plugins-ugly \
+  gst-python \
+  \
+  gst-plugin-gtk \
+  gst-plugin-pipewire \
+  ;
+```
+:::
+
+:::::::::
+
+## Máquina virtual
+
+TODO
+
 ## gst-launch-1.0
 
 ```sh
-$ gst-launch-1.0 videotestsrc ! ximagesink
+$ gst-launch-1.0 videotestsrc ! autovideosink
 ```
 
 ## C
 
-```c
-#include <stdio.h>
-#include <gst/gst.h>
-
-void main() {
-  GstElement *pipeline;
-
-  gst_init(NULL, NULL);
-
-  pipeline =
-    gst_parse_launch("videotestsrc ! ximagesink", NULL);
-
-  gst_element_set_state(pipeline, GST_STATE_PLAYING);
-  getchar();
-  gst_object_unref(pipeline);
-}
+```{.c include="scripts/c.c" startLine=7}
 ```
 
 ## Python
 
-```python
-import sys
-import gi
-gi.require_version('Gst', '1.0')
-from gi.repository import Gst
-
-Gst.init([])
-pipeline = Gst.parse_launch("videotestsrc ! ximagesink")
-pipeline.set_state(Gst.State.PLAYING)
-sys.stdin.read(1)
+```{.python include="scripts/e01.py" startLine=3}
 ```
 
 # ¿Cómo funciona?
@@ -103,6 +123,11 @@ Jerarquía del pipeline:
 
 ![pipeline](pipeline.png)\
 
+## Ejemplo
+
+```{.sh include="scripts/e01.sh" startLine=3}
+```
+
 ## Capacidades (caps)
 
 ```
@@ -116,9 +141,33 @@ src:
 
 ![caps](caps.png)\
 
+## Ejemplo
+
+```{.sh include="scripts/e02.sh" startLine=3}
+```
+
 ## Hilos
 
 ![hilos](hilos.png)\
+
+## Ejemplo
+
+```{.sh include="scripts/e03.sh" startLine=3}
+```
+
+## Estados
+
+NULL --> READY --> PAUSED --> PLAYING
+
+NULL <-- READY <-- PAUSED <-- PLAYING
+
+
+![pipeline](pipeline.png)\
+
+## Ejemplo
+
+```{.sh include="scripts/e02.py" startLine=3}
+```
 
 ## Comunicación
 
@@ -129,14 +178,14 @@ src:
 \
 ![comm](comm.png)\
 
-## Estados
+## Ejemplo
 
-NULL --> READY --> PAUSED --> PLAYING
+TODO
 
-NULL <-- READY <-- PAUSED <-- PLAYING
+# Screencast
 
-
-![pipeline](pipeline.png)\
+![comm](screencast0.png)\
+![comm](screencast1.png)\
 
 # ¿Preguntas?
 
